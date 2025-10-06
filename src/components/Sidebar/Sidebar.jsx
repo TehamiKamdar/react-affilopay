@@ -1,22 +1,25 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // 👈 add this
 import "./Sidebar.css";
 
 export default function Sidebar() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeItem, setActiveItem] = useState("Home");
+  const navigate = useNavigate();
 
   const menuItems = [
-    { icon: "ri-home-2-line", label: "Home" },
-    { icon: "ri-bar-chart-line", label: "Analytics" },
+    { icon: "ri-home-2-line", label: "Home"},
+    { icon: "ri-group-line", label: "Advertisers", path: "/advertisers"},
     { icon: "ri-calendar-line", label: "Calendar" },
     { icon: "ri-mail-line", label: "Messages" },
     { icon: "ri-user-line", label: "Profile" },
     { icon: "ri-logout-box-line", label: "Logout" }
   ];
 
-  const handleItemClick = (label) => {
-    if (label !== "Logout") {
-      setActiveItem(label);
+  const handleItemClick = (item) => {
+    if (item.label !== "Logout") {
+      setActiveItem(item.label);
+      navigate(item.path)
     }
     // Add your navigation logic here
   };
@@ -38,7 +41,7 @@ export default function Sidebar() {
             <li
               key={index}
               className={activeItem === item.label ? "active" : ""}
-              onClick={() => handleItemClick(item.label)}
+              onClick={() => handleItemClick(item)}
             >
               <i className={item.icon}></i>
               <span className={`ms-1 ${isExpanded ? "visible" : ""}`}>{item.label}</span>
